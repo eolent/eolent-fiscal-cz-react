@@ -9,7 +9,7 @@ const modules = [
   {
     name: "fiscal-cz",
     messages: fiscalCzMessages,
-    labels: 2,
+    labels: 3,
     dynamic: [] as readonly string[],
   },
 ] as const;

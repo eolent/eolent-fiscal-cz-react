@@ -597,8 +597,14 @@ export interface operations {
     };
     fiscalCzSalesRegister: {
         parameters: {
-            query?: never;
-            header?: never;
+            query?: {
+                /** @description Seconds (0 to 10) to hold the answer until the acknowledgement arrives; without it the answer is immediate. */
+                wait?: number;
+            };
+            header?: {
+                /** @description A key chosen by the client for this request: a repeated request with the same key and body returns the original response, the same key with another body is refused with 422. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -653,6 +659,24 @@ export interface operations {
             };
             /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Register a sale directly, for a cash register that does not use Payments: the taxpayer, the unit, the point of sale, the number, the time and the amount. Needs an Idempotency-Key; the same key and body returns the first answer, the same key and another body is 422. Answers 202 with the sale's id; the query wait (seconds, at most 10) holds the answer until the acknowledgement arrives. Also answered when the Idempotency-Key was used with a different request. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A request with the same Idempotency-Key is still being processed, or the service is unavailable; retry after the number of seconds in the Retry-After header. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -853,6 +877,24 @@ export interface operations {
             };
             /** @description The resource does not exist or is not visible to the caller. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Put a rejected sale back to pending after a fix. It keeps its six values; its next attempt is a repeat (prvni_zaslani false, a new uuid_zpravy). 409 for a sale that is not rejected, 422 for one that was rejected before it had its values. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Put a rejected sale back to pending after a fix. It keeps its six values; its next attempt is a repeat (prvni_zaslani false, a new uuid_zpravy). 409 for a sale that is not rejected, 422 for one that was rejected before it had its values. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

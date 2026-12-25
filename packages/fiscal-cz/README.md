@@ -2,7 +2,7 @@
 
 The screens of the Fiscal registration module of [Eolent](https://github.com/eolent/eolent): the registration of contact payments with the Czech tax authority (EET 2.0), its sales, taxpayers, units, points of sale and certificates. An add-on module, released together with the .NET module [eolent-fiscal-cz-dotnet](https://github.com/eolent/eolent-fiscal-cz-dotnet) and with the same version.
 
-Not released yet, the sales screen (list, filters, the open sale with its attempts, _Resend_) and the taxpayers screens (taxpayers, certificate, connection test, units and points of sale) are there; the direct registration form is still to come (the order is in the hub's plan `docs/plans/fiscal-cz-react.md`). The backend needs the module `Eolent.FiscalCz`, which runs as a sidecar.
+Not released yet, the sales screen (list, filters, the open sale with its attempts, _Resend_) and the taxpayers screens (taxpayers, certificate, connection test, units and points of sale) are there, and so is the direct registration form (_Register a sale_ on the sales page and "+ Create" in the shell: one `Idempotency-Key` per intention, the answer held for up to ten seconds, a playground acknowledgement shown without a POK) (the order is in the hub's plan `docs/plans/fiscal-cz-react.md`). The backend needs the module `Eolent.FiscalCz`, which runs as a sidecar.
 
 ## How it appears in an application
 
@@ -48,6 +48,7 @@ catalog.register("fiscal-cz", fiscalCzMessages);
 - `UnitResponse` (type): A registration unit as the API shows it.
 - `PointOfSaleResponse` (type): A point of sale as the API shows it.
 - `ConnectionTestResponse` (type): What the authority said to a connection test.
+- `RegisteredSaleResponse` (type): The answer to a direct registration: the sale's id, its state, its POK when the acknowledgement arrived in time, whether it is late and whether the playground answered.
 - `TaxpayerResponse` (type): A taxpayer as the API shows it; the certificate is never in it.
 
 Source and documentation: https://github.com/eolent/eolent-fiscal-cz-react. Licence: Apache-2.0.

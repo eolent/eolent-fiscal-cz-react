@@ -1,10 +1,11 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { usePermission } from "@eolent/core/react";
 import {
   ProblemAlert,
   RecordLink,
   RecordSection,
+  useCreateRequest,
   useGridQuery,
   useSelectedRecord,
   useT,
@@ -30,6 +31,7 @@ import {
 import type { DataGridLabels, GridColumn } from "@eolent/ui";
 import type { FiscalCzFilterableProperties, FiscalCzSortableProperties } from "./api.ts";
 import { useClient } from "./client.tsx";
+import { RegisterSaleDialog } from "./register.tsx";
 import { Marks, StateBadge, saleStates, stateTone, useCrowns, useDateTime } from "./display.tsx";
 import type { SaleAttemptResponse, SaleDetailResponse, SaleResponse } from "./types.ts";
 
@@ -61,7 +63,8 @@ export function pokOf(sale: Pick<SaleResponse, "pok" | "playground">): string | 
 }
 
 /** The taxpayers as filter options, read only for a caller who may (the taxpayers need `FiscalCz.Settings.Manage`); without it the list has no filter on the taxpayer. */
-function useTaxpayerOptions(): readonly { readonly value: string; readonly label: string }[] | undefined {
+export function useTaxpayerOptions():
+  readonly { readonly value: string; readonly label: string }[] | undefined {
   const client = useClient();
   const allowed = usePermission("FiscalCz.Settings.Manage");
   const { result } = useResource(
@@ -91,6 +94,12 @@ export function SalesPage(): ReactNode {
   const crowns = useCrowns();
   const [selected, setSelected] = useSelectedRecord("/fiscal-cz/sales");
   const taxpayers = useTaxpayerOptions();
+  const mayRegister = usePermission("FiscalCz.Sales.Register");
+  const [registering, setRegistering] = useState(false);
+  // "+ Create" in the shell reaches this page with `?new=1`, which opens the form.
+  useCreateRequest(() => {
+    setRegistering(mayRegister);
+  });
   const grid = useGridQuery<FiscalCzSortableProperties[SalesPath], FiscalCzFilterableProperties[SalesPath]>({
     sortable,
     filterable,
@@ -163,6 +172,17 @@ export function SalesPage(): ReactNode {
   return (
     <Page
       title={t("fiscal-cz.sales.title")}
+      actions={
+        mayRegister ? (
+          <Button
+            onClick={() => {
+              setRegistering(true);
+            }}
+          >
+            {t("fiscal-cz.register.open")}
+          </Button>
+        ) : undefined
+      }
       detail={
         selected === undefined ? null : (
           <SaleDetail
@@ -176,6 +196,19 @@ export function SalesPage(): ReactNode {
         )
       }
     >
+      {registering ? (
+        <RegisterSaleDialog
+          onClose={() => {
+            setRegistering(false);
+            list.reload();
+          }}
+          onOpen={(id) => {
+            setRegistering(false);
+            list.reload();
+            setSelected(id);
+          }}
+        />
+      ) : null}
       {grid.filtered ? (
         <Toolbar>
           <Button variant="ghost" onClick={grid.clear}>
