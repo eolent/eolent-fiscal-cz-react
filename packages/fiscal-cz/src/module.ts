@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { ModuleRegistration } from "@eolent/core";
-import { SalesPage, TaxpayersPage } from "./pages.tsx";
+import { TaxpayersPage } from "./pages.tsx";
+import { SalesPage } from "./sales.tsx";
 
 /**
  * The frontend module of the Fiscal registration (EET 2.0): the sales at `/fiscal-cz/sales` and the taxpayers at `/fiscal-cz/taxpayers`, with the permissions of the backend manifest (`FiscalCz.*`). Register it with
@@ -13,6 +14,12 @@ export function fiscalCzModule(): ModuleRegistration<ComponentType> {
       {
         id: "fiscalCz.sales",
         path: "/fiscal-cz/sales",
+        component: SalesPage,
+        permission: "FiscalCz.Sales.Read",
+      },
+      {
+        id: "fiscalCz.sale",
+        path: "/fiscal-cz/sales/:id",
         component: SalesPage,
         permission: "FiscalCz.Sales.Read",
       },

@@ -6,13 +6,7 @@ import { AccessProvider } from "@eolent/core/react";
 import { I18nProvider, createTranslator, shellMessages } from "@eolent/shell";
 import type { ReactNode } from "react";
 import type { FiscalCzClient } from "./api.ts";
-import {
-  FiscalCzClientProvider,
-  SalesPage,
-  TaxpayersPage,
-  fiscalCzMessages,
-  fiscalCzModule,
-} from "./index.ts";
+import { FiscalCzClientProvider, TaxpayersPage, fiscalCzMessages, fiscalCzModule } from "./index.ts";
 
 afterEach(cleanup);
 
@@ -50,7 +44,10 @@ describe("the module", () => {
     const registry = createModuleRegistry();
     registry.register(fiscalCzModule());
     const reader = createAccess({ tenantId: "t", permissions: ["FiscalCz.Sales.Read"], features: {} });
-    expect(registry.routes(reader).map((route) => route.path)).toEqual(["/fiscal-cz/sales"]);
+    expect(registry.routes(reader).map((route) => route.path)).toEqual([
+      "/fiscal-cz/sales",
+      "/fiscal-cz/sales/:id",
+    ]);
     expect(registry.menu(reader).map((item) => item.label)).toEqual(["fiscal-cz.menu.sales"]);
     const none = createAccess({ tenantId: "t", permissions: [], features: {} });
     expect(registry.routes(none)).toEqual([]);
@@ -68,15 +65,13 @@ describe("the module", () => {
 });
 
 describe("the pages", () => {
-  it("draw their titles until the screens are built", () => {
+  it("draw the title of the taxpayers until the screen is built", () => {
     render(
       <Wrapper permissions={[]}>
-        <SalesPage />
         <TaxpayersPage />
       </Wrapper>,
     );
-    expect(screen.getAllByText("Registered sales").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Fiscal taxpayers").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("This screen is not built yet.")).toHaveLength(2);
+    expect(screen.getAllByText("This screen is not built yet.")).toHaveLength(1);
   });
 });
