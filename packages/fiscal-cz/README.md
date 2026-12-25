@@ -2,7 +2,7 @@
 
 The screens of the Fiscal registration module of [Eolent](https://github.com/eolent/eolent): the registration of contact payments with the Czech tax authority (EET 2.0), its sales, taxpayers, units, points of sale and certificates. An add-on module, released together with the .NET module [eolent-fiscal-cz-dotnet](https://github.com/eolent/eolent-fiscal-cz-dotnet) and with the same version.
 
-Not released yet, and not built: the module registers its two routes and their menu entries, and each page shows a title and a notice until its screen is built (the order is in the hub's plan `docs/plans/fiscal-cz-react.md`). The backend needs the module `Eolent.FiscalCz`, which runs as a sidecar.
+Not released yet, and only partly built: the sales screen is there (list, filters, the open sale with its attempts, _Resend_); the taxpayers page shows a title and a notice until its screen is built (the order is in the hub's plan `docs/plans/fiscal-cz-react.md`). The backend needs the module `Eolent.FiscalCz`, which runs as a sidecar.
 
 ## How it appears in an application
 
@@ -37,11 +37,14 @@ catalog.register("fiscal-cz", fiscalCzMessages);
 - `FiscalCzClientProvider` (function): Gives the screens of the module the client of the backend.
 - `MissingClientError` (class): Thrown when a screen of the module is used without its client.
 - `useClient` (function): The client of the nearest provider.
-- `SalesPage` (function): The registered sales of the tenant (not built yet: a title and a notice).
+- `SalesPage` (function): The registered sales of the tenant (PRD A1), newest first, with filters on the taxpayer, the state and the date in the address; the open sale shows its values, its attempts and _Resend_ for a rejected one (A2). A sale the playground acknowledged shows a _Playground_ mark and no POK (T9).
+- `pokOf` (function): The POK of a sale as text, or `undefined` when it has none or the playground acknowledged it (T9).
 - `TaxpayersPage` (function): The taxpayers, their units, points of sale and certificates (not built yet: a title and a notice).
 - `fiscalCzMessages` (value): The texts of the screens, by culture; every key starts with `fiscal-cz.`.
 - `fiscalCzModule` (function): The frontend module: the routes `/fiscal-cz/sales` and `/fiscal-cz/taxpayers` and their menu entries.
 - `SaleResponse` (type): A sale as the API shows it.
+- `SaleDetailResponse` (type): A sale with its attempts.
+- `SaleAttemptResponse` (type): One attempt of a sale.
 - `TaxpayerResponse` (type): A taxpayer as the API shows it; the certificate is never in it.
 
 Source and documentation: https://github.com/eolent/eolent-fiscal-cz-react. Licence: Apache-2.0.

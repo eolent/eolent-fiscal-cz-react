@@ -8,7 +8,8 @@ export type {
   FiscalCzPaths,
 } from "./api.ts";
 export { FiscalCzClientProvider, MissingClientError, useClient } from "./client.tsx";
-export { SalesPage, TaxpayersPage } from "./pages.tsx";
+export { pokOf, SalesPage } from "./sales.tsx";
+export { TaxpayersPage } from "./pages.tsx";
 export { fiscalCzMessages } from "./messages.ts";
 export { fiscalCzModule } from "./module.ts";
-export type { SaleResponse, TaxpayerResponse } from "./types.ts";
+export type { SaleAttemptResponse, SaleDetailResponse, SaleResponse, TaxpayerResponse } from "./types.ts";
