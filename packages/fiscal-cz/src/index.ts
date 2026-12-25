@@ -15,6 +15,7 @@ export { fiscalCzModule } from "./module.ts";
 export type {
   ConnectionTestResponse,
   PointOfSaleResponse,
+  RegisteredSaleResponse,
   UnitResponse,
   SaleAttemptResponse,
   SaleDetailResponse,

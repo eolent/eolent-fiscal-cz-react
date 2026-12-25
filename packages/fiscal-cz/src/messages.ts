@@ -1,6 +1,23 @@
 /** The texts of the Fiscal registration screens, by culture; every key starts with `fiscal-cz.` (register them with `createMessageCatalog().register("fiscal-cz", fiscalCzMessages)`). */
 export const fiscalCzMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
+    "fiscal-cz.create.sale": "Registered sale",
+    "fiscal-cz.register.open": "Register a sale",
+    "fiscal-cz.register.title": "Register a sale",
+    "fiscal-cz.register.help":
+      "For a cash register that does not use Payments. The sale is sent to the tax authority at once; the answer is held for a few seconds so that the acknowledgement is often shown here.",
+    "fiscal-cz.register.submit": "Register",
+    "fiscal-cz.register.result.acknowledged": "Acknowledged. POK:",
+    "fiscal-cz.register.result.accepted":
+      "Accepted and being sent. It is acknowledged by the tax authority a moment later or retried if it does not answer.",
+    "fiscal-cz.register.result.rejected":
+      "The tax authority rejected the sale. Open it to see why and to resend it.",
+    "fiscal-cz.register.result.playground":
+      "Acknowledged by the test system of the tax authority: this is not a registration and has no valid POK.",
+    "fiscal-cz.register.result.help":
+      "Registering the same sale again from this form sends one sale, not two.",
+    "fiscal-cz.register.result.open": "Open the sale",
+    "fiscal-cz.field.taxpayerId": "Taxpayer identifier",
     "fiscal-cz.cancel": "Cancel",
     "fiscal-cz.taxpayers.none": "No taxpayer has been added yet.",
     "fiscal-cz.taxpayer.add": "Add taxpayer",
@@ -118,6 +135,23 @@ export const fiscalCzMessages: Readonly<Record<string, Readonly<Record<string, s
     "fiscal-cz.taxpayers.title": "Fiscal taxpayers",
   },
   cs: {
+    "fiscal-cz.create.sale": "Registrovaná tržba",
+    "fiscal-cz.register.open": "Zaregistrovat tržbu",
+    "fiscal-cz.register.title": "Zaregistrovat tržbu",
+    "fiscal-cz.register.help":
+      "Pro pokladnu, která nepoužívá Platby. Tržba se odešle správci daně hned; odpověď se drží několik sekund, takže tu často uvidíte i potvrzení.",
+    "fiscal-cz.register.submit": "Zaregistrovat",
+    "fiscal-cz.register.result.acknowledged": "Potvrzeno. POK:",
+    "fiscal-cz.register.result.accepted":
+      "Přijato a odesílá se. Správce daně ji potvrdí za chvíli, nebo se pošle znovu, pokud neodpoví.",
+    "fiscal-cz.register.result.rejected":
+      "Správce daně tržbu odmítl. Otevřete ji, uvidíte proč, a pošlete ji znovu.",
+    "fiscal-cz.register.result.playground":
+      "Potvrzeno testovacím systémem správce daně: nejde o registraci a není tu platný POK.",
+    "fiscal-cz.register.result.help":
+      "Zaregistrovat stejnou tržbu znovu z tohoto formuláře odešle jednu tržbu, ne dvě.",
+    "fiscal-cz.register.result.open": "Otevřít tržbu",
+    "fiscal-cz.field.taxpayerId": "Identifikátor poplatníka",
     "fiscal-cz.cancel": "Zrušit",
     "fiscal-cz.taxpayers.none": "Zatím nebyl přidán žádný poplatník.",
     "fiscal-cz.taxpayer.add": "Přidat poplatníka",

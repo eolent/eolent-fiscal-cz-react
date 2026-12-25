@@ -29,3 +29,8 @@ export type PointOfSaleResponse = NonNullable<Points["items"]>[number];
 
 /** What the authority said to a connection test. */
 export type ConnectionTestResponse = Test;
+
+type Registered = operations["fiscalCzSalesRegister"]["responses"]["202"]["content"]["application/json"];
+
+/** The answer to a direct registration: the sale's id and where it is; its POK when the acknowledgement arrived in time. */
+export type RegisteredSaleResponse = Registered;

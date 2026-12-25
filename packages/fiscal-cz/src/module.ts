@@ -36,6 +36,14 @@ export function fiscalCzModule(): ModuleRegistration<ComponentType> {
         permission: "FiscalCz.Settings.Manage",
       },
     ],
+    create: [
+      {
+        id: "fiscalCz.create.sale",
+        label: "fiscal-cz.create.sale",
+        route: "fiscalCz.sales",
+        permission: "FiscalCz.Sales.Register",
+      },
+    ],
     menu: [
       {
         id: "fiscalCz.menu.sales",
