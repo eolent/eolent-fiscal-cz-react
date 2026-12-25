@@ -9,7 +9,15 @@ export type {
 } from "./api.ts";
 export { FiscalCzClientProvider, MissingClientError, useClient } from "./client.tsx";
 export { pokOf, SalesPage } from "./sales.tsx";
-export { TaxpayersPage } from "./pages.tsx";
+export { TaxpayersPage } from "./taxpayers.tsx";
 export { fiscalCzMessages } from "./messages.ts";
 export { fiscalCzModule } from "./module.ts";
-export type { SaleAttemptResponse, SaleDetailResponse, SaleResponse, TaxpayerResponse } from "./types.ts";
+export type {
+  ConnectionTestResponse,
+  PointOfSaleResponse,
+  UnitResponse,
+  SaleAttemptResponse,
+  SaleDetailResponse,
+  SaleResponse,
+  TaxpayerResponse,
+} from "./types.ts";
