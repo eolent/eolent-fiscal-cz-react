@@ -1,12 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAccess, createModuleRegistry } from "@eolent/core";
-import { AccessProvider } from "@eolent/core/react";
-import { I18nProvider, createTranslator, shellMessages } from "@eolent/shell";
-import type { ReactNode } from "react";
-import type { FiscalCzClient } from "./api.ts";
-import { FiscalCzClientProvider, TaxpayersPage, fiscalCzMessages, fiscalCzModule } from "./index.ts";
+import { fiscalCzModule } from "./index.ts";
 
 afterEach(cleanup);
 
@@ -16,26 +12,6 @@ afterEach(cleanup);
  */
 function tag(...parts: readonly ["requirement", string]): void {
   expect(parts[0]).toBe("requirement");
-}
-
-function Wrapper(props: {
-  readonly permissions: readonly string[];
-  readonly children: ReactNode;
-}): ReactNode {
-  const translator = createTranslator({
-    culture: "en",
-    messages: fiscalCzMessages.en ?? {},
-    fallback: shellMessages,
-  });
-  return (
-    <I18nProvider translator={translator}>
-      <AccessProvider access={createAccess({ tenantId: "t", permissions: props.permissions, features: {} })}>
-        <FiscalCzClientProvider client={{} as unknown as FiscalCzClient}>
-          {props.children}
-        </FiscalCzClientProvider>
-      </AccessProvider>
-    </I18nProvider>
-  );
 }
 
 describe("the module", () => {
@@ -59,19 +35,10 @@ describe("the module", () => {
     const registry = createModuleRegistry();
     registry.register(fiscalCzModule());
     const manager = createAccess({ tenantId: "t", permissions: ["FiscalCz.Settings.Manage"], features: {} });
-    expect(registry.routes(manager).map((route) => route.path)).toEqual(["/fiscal-cz/taxpayers"]);
+    expect(registry.routes(manager).map((route) => route.path)).toEqual([
+      "/fiscal-cz/taxpayers",
+      "/fiscal-cz/taxpayers/:id",
+    ]);
     expect(registry.menu(manager).map((item) => item.label)).toEqual(["fiscal-cz.menu.taxpayers"]);
-  });
-});
-
-describe("the pages", () => {
-  it("draw the title of the taxpayers until the screen is built", () => {
-    render(
-      <Wrapper permissions={[]}>
-        <TaxpayersPage />
-      </Wrapper>,
-    );
-    expect(screen.getAllByText("Fiscal taxpayers").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("This screen is not built yet.")).toHaveLength(1);
   });
 });

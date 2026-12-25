@@ -16,3 +16,16 @@ export type SaleDetailResponse = SaleDetail;
 
 /** One attempt of a sale: its own number and message uuid, and what the authority answered. */
 export type SaleAttemptResponse = NonNullable<SaleDetail["attemptList"]>[number];
+
+type Units = operations["fiscalCzUnitsList"]["responses"]["200"]["content"]["application/json"];
+type Points = operations["fiscalCzPointsOfSaleList"]["responses"]["200"]["content"]["application/json"];
+type Test = operations["fiscalCzTaxpayersTest"]["responses"]["200"]["content"]["application/json"];
+
+/** A registration unit as the API shows it. */
+export type UnitResponse = NonNullable<Units["items"]>[number];
+
+/** A point of sale as the API shows it. */
+export type PointOfSaleResponse = NonNullable<Points["items"]>[number];
+
+/** What the authority said to a connection test. */
+export type ConnectionTestResponse = Test;

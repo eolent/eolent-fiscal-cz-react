@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { ModuleRegistration } from "@eolent/core";
-import { TaxpayersPage } from "./pages.tsx";
+import { TaxpayersPage } from "./taxpayers.tsx";
 import { SalesPage } from "./sales.tsx";
 
 /**
@@ -26,6 +26,12 @@ export function fiscalCzModule(): ModuleRegistration<ComponentType> {
       {
         id: "fiscalCz.taxpayers",
         path: "/fiscal-cz/taxpayers",
+        component: TaxpayersPage,
+        permission: "FiscalCz.Settings.Manage",
+      },
+      {
+        id: "fiscalCz.taxpayer",
+        path: "/fiscal-cz/taxpayers/:id",
         component: TaxpayersPage,
         permission: "FiscalCz.Settings.Manage",
       },
