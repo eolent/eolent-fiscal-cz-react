@@ -1,6 +1,6 @@
 import type { ModuleMessages } from "@eolent/shell/data";
 
-/** The texts of the Fiscal registration screens, by culture; every key starts with `fiscal-cz.` (register them with `createMessageCatalog().register("fiscal-cz", fiscalCzMessages)`). */
+/** The texts of the Fiscal registration screens, by culture; every key starts with `fiscal-cz.` (register them with `createMessageCatalog().register("fiscal-cz", { ...fiscalCzMessages, ...fiscalCzLanguages })`). */
 export const fiscalCzMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
     "fiscal-cz.create.sale": "Registered sale",

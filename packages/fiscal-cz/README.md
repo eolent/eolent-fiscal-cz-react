@@ -16,7 +16,7 @@ import {
 
 const fiscalCzClient = createFiscalCzClient(options); // the options of createClient of @eolent/api-client
 registry.register(fiscalCzModule());
-catalog.register("fiscal-cz", { ...fiscalCzLanguages, fiscalCzMessages, ...fiscalCzLanguages });
+catalog.register("fiscal-cz", { ...fiscalCzMessages, ...fiscalCzLanguages });
 // around the <Shell>:
 // <FiscalCzClientProvider client={fiscalCzClient}>
 ```
