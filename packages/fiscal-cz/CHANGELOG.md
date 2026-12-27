@@ -4,6 +4,7 @@
 
 ### Added
 
+- The screens in German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese and Simplified Chinese: lazy files exported as `fiscalCzLanguages`, machine drafts that are unreviewed. Register `{ ...fiscalCzMessages, ...fiscalCzLanguages }`; the peer range of `@eolent/shell` is now `>=0.2.0-alpha.16 <0.3.0`.
 - The package, with the typed client of the backend module (`createFiscalCzClient`), generated from the golden OpenAPI description of eolent-fiscal-cz-dotnet.
 - The frontend module `fiscalCzModule` with the routes `/fiscal-cz/sales` and `/fiscal-cz/taxpayers` and their menu entries, the permissions of the backend (`FiscalCz.Sales.Read`, `FiscalCz.Settings.Manage`), and the texts in English and Czech. The screens follow the hub plan `docs/plans/fiscal-cz-react.md`.
 - The sales screen (PRD A1, A2, T9): the list with filters on the taxpayer, the state and the date; the open sale with its values and attempts; _Resend_ for a rejected sale to a caller with `FiscalCz.Sales.Resend`, not offered for a sale rejected before it had its values; the _Playground_ mark and no POK for a sale the test system acknowledged. The route `/fiscal-cz/sales/:id` opens a sale.
