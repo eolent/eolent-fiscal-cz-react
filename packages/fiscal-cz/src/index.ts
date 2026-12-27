@@ -10,7 +10,7 @@ export type {
 export { FiscalCzClientProvider, MissingClientError, useClient } from "./client.tsx";
 export { pokOf, SalesPage } from "./sales.tsx";
 export { TaxpayersPage } from "./taxpayers.tsx";
-export { fiscalCzMessages } from "./messages.ts";
+export { fiscalCzLanguages, fiscalCzMessages } from "./messages.ts";
 export { fiscalCzModule } from "./module.ts";
 export type {
   ConnectionTestResponse,

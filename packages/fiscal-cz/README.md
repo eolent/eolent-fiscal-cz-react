@@ -16,7 +16,7 @@ import {
 
 const fiscalCzClient = createFiscalCzClient(options); // the options of createClient of @eolent/api-client
 registry.register(fiscalCzModule());
-catalog.register("fiscal-cz", fiscalCzMessages);
+catalog.register("fiscal-cz", { ...fiscalCzLanguages, fiscalCzMessages, ...fiscalCzLanguages });
 // around the <Shell>:
 // <FiscalCzClientProvider client={fiscalCzClient}>
 ```
@@ -40,6 +40,7 @@ catalog.register("fiscal-cz", fiscalCzMessages);
 - `SalesPage` (function): The registered sales of the tenant (PRD A1), newest first, with filters on the taxpayer, the state and the date in the address; the open sale shows its values, its attempts and _Resend_ for a rejected one (A2). A sale the playground acknowledged shows a _Playground_ mark and no POK (T9).
 - `pokOf` (function): The POK of a sale as text, or `undefined` when it has none or the playground acknowledged it (T9).
 - `TaxpayersPage` (function): The taxpayers (PRD A4, C1 to C3): the list, a form to add one, and the open taxpayer with its fields, _Enable_ and _Disable_, its certificate (write-only: the screen says only whether one is installed and until when), _Test connection_ (registers nothing) and its registration units and points of sale.
+- `fiscalCzLanguages` (value): The other languages of the Fiscal registration screens, one lazy file each (German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese, Simplified Chinese; machine drafts, unreviewed): register with `catalog.register("fiscal-cz", { ...fiscalCzMessages, ...fiscalCzLanguages })` and the catalog loads a language when the person chooses it. Needs `@eolent/shell` 0.2.0-alpha.16 or later.
 - `fiscalCzMessages` (value): The texts of the screens, by culture; every key starts with `fiscal-cz.`.
 - `fiscalCzModule` (function): The frontend module: the routes `/fiscal-cz/sales` and `/fiscal-cz/taxpayers` and their menu entries.
 - `SaleResponse` (type): A sale as the API shows it.
